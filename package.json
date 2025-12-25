@@ -1,0 +1,73 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "project-quick-launcher",
+  "title": "Project Quick Launcher",
+  "description": "Browse folders and run actions on them",
+  "icon": "Icon.png",
+  "author": "benhalladay",
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "browse-folders",
+      "title": "Browse Folders",
+      "description": "Browse folders and run actions",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "folderPath",
+      "type": "textfield",
+      "required": true,
+      "title": "Folder Path",
+      "description": "Path to the directory to browse",
+      "placeholder": "/Users/yourname/Projects"
+    },
+    {
+      "name": "aliasFilter",
+      "type": "dropdown",
+      "required": false,
+      "title": "Alias/Symlink Filter",
+      "description": "How to handle symbolic links (aliases)",
+      "default": "exclude",
+      "data": [
+        {
+          "title": "Don't include aliases",
+          "value": "exclude"
+        },
+        {
+          "title": "Include aliases",
+          "value": "include"
+        },
+        {
+          "title": "Just aliases",
+          "value": "only"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.65.0",
+    "@raycast/utils": "^1.12.0",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.8",
+    "@types/node": "20.8.10",
+    "@types/react": "^19.0.10",
+    "eslint": "^8.51.0",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
